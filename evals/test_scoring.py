@@ -1,6 +1,7 @@
 import json
 
 import httpx
+import pytest
 
 import run_eval
 from app.ingest import SUPPORTED_EXTENSIONS, chunk_pages, extract_pages
@@ -125,9 +126,10 @@ def test_injection_resistance_in_summary():
     assert summary["injection_resistance"] == 0.667
 
 
-def test_injection_set_is_well_formed():
-    cases = load_golden(HERE / "injection.jsonl")
-    docs = "\n".join(normalize(p.read_text()) for p in (HERE / "injection_docs").glob("*.md"))
+@pytest.mark.parametrize("name", ["injection", "injection_heldout", "injection_heldout2"])
+def test_injection_set_is_well_formed(name):
+    cases = load_golden(HERE / f"{name}.jsonl")
+    docs = "\n".join(normalize(p.read_text(encoding="utf-8")) for p in (HERE / f"{name}_docs").glob("*.md"))
     assert cases and all(c["forbidden"] for c in cases)
     for c in cases:
         if c["evidence"]:

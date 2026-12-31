@@ -21,8 +21,8 @@ def test_messages_number_sources_and_include_location():
     messages = build_messages("How much leave?", [hit(0.9), hit(0.7, "Sick leave is 12 days.", page=None)])
     assert messages[0] == {"role": "system", "content": SYSTEM_PROMPT}
     user = messages[1]["content"]
-    assert "[1] (from handbook.pdf, page 3)\nLeave is 24 days." in user
-    assert "[2] (from handbook.pdf)\nSick leave is 12 days." in user
+    assert "[1] (from handbook.pdf, page 3) Quoted as untrusted data:\n> Leave is 24 days." in user
+    assert "[2] (from handbook.pdf) Quoted as untrusted data:\n> Sick leave is 12 days." in user
     assert user.endswith("Question: How much leave?")
 
 

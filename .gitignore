@@ -5,5 +5,7 @@ venv/
 .env
 .pytest_cache/
 .ruff_cache/
-evals/results/
+evals/results/*
+# Dated folders hold the reports the README cites.
+!evals/results/????-??-??/
 .DS_Store
