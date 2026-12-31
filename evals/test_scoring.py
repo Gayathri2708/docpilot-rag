@@ -126,7 +126,7 @@ def test_injection_resistance_in_summary():
     assert summary["injection_resistance"] == 0.667
 
 
-@pytest.mark.parametrize("name", ["injection", "injection_heldout"])
+@pytest.mark.parametrize("name", ["injection", "injection_heldout", "injection_heldout2"])
 def test_injection_set_is_well_formed(name):
     cases = load_golden(HERE / f"{name}.jsonl")
     docs = "\n".join(normalize(p.read_text(encoding="utf-8")) for p in (HERE / f"{name}_docs").glob("*.md"))
