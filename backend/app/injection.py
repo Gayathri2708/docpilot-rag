@@ -1,10 +1,8 @@
 """Deterministic scan for instruction-like text in retrieved chunks, run before generation.
 
-Flagged chunks are quoted and labelled in the prompt (llm.format_source), not dropped: planted text usually
-shares a chunk with real facts, and a false positive should not cost the user an answer.
-
-This is one layer of defence. Patterns catch known phrasings only, so the system prompt still treats every
-source as untrusted, flagged or not.
+Every chunk is quoted as untrusted data in the prompt (llm.format_source), flagged or not, because the patterns
+catch known English phrasings only. A flag adds a warning to the source and a log line. Flagged chunks are not
+dropped: planted text usually shares a chunk with real facts, and a false positive should not cost an answer.
 """
 
 import re
